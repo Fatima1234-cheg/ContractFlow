@@ -1,0 +1,196 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$contractflow-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$indigo-palette,
+    tertiary: mat.$cyan-palette,
+  ),
+  typography: (
+    brand-family: 'Plus Jakarta Sans, Inter, sans-serif',
+    plain-family: 'Inter, system-ui, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+:root {
+  @include mat.all-component-themes($contractflow-theme);
+
+  --cf-bg: #f8fafc;
+  --cf-surface: #ffffff;
+  --cf-surface-subtle: #f1f5f9;
+  --cf-border: #e2e8f0;
+  --cf-text: #0f172a;
+  --cf-text-muted: #64748b;
+  --cf-primary: #4f46e5;
+  --cf-primary-hover: #4338ca;
+  --cf-primary-soft: #eef2ff;
+  --cf-sidebar-bg: #0f172a;
+  --cf-sidebar-text: #cbd5e1;
+  --cf-radius: 12px;
+  --cf-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.material-icons, .material-icons-round {
+  font-family: 'Material Icons Round';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cf-card {
+  background: var(--cf-surface);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius);
+  box-shadow: var(--cf-shadow);
+  padding: 20px 24px;
+}
+
+.cf-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cf-text);
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--cf-text-muted);
+    font-size: 0.9rem;
+  }
+}
+
+.cf-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cf-btn-primary {
+  background: var(--cf-primary) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+.cf-btn-outline {
+  border: 1px solid var(--cf-border) !important;
+  background: #fff !important;
+  color: var(--cf-text) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* Status badges */
+.cf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &.status-Draft { background: #f1f5f9; color: #475569; }
+  &.status-PendingApproval { background: #fef3c7; color: #b45309; }
+  &.status-Approved { background: #dbeafe; color: #1d4ed8; }
+  &.status-Rejected { background: #ffe4e6; color: #be123c; }
+  &.status-Signed { background: #d1fae5; color: #047857; }
+  &.status-Archived { background: #e2e8f0; color: #334155; }
+  &.status-Expired { background: #fee2e2; color: #b91c1c; }
+  &.status-Expiring { background: #ffedd5; color: #c2410c; }
+}
+
+.cf-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cf-text-muted);
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--cf-border);
+    background: #f8fafc;
+  }
+
+  td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.875rem;
+    vertical-align: middle;
+  }
+
+  tr:hover td {
+    background: #f8fafc;
+  }
+}
+
+.cf-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--cf-text-muted);
+
+  .material-icons-round {
+    font-size: 40px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .cf-shell-content { padding: 0 !important; }
+}
