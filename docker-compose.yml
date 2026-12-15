@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: contractflow-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: contractflow_db
+      MYSQL_ROOT_PASSWORD: ContractFlowRoot2026!
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pContractFlowRoot2026!"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: contractflow-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=contractflow_db;User=root;Password=ContractFlowRoot2026!;"
+      Jwt__Secret: "ContractFlow_Super_Secret_Key_2026_ChangeInProd!"
+      Storage__UploadPath: "/app/uploads"
+      AllowedOrigins__0: "http://localhost:8080"
+      AllowedOrigins__1: "http://localhost:4200"
+    ports:
+      - "5000:8080"
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: contractflow-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:
+  uploads_data:
