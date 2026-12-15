@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+*.trx
+*.coverage
+
+# Uploaded contract files (keep folder structure)
+backend/src/ContractFlow.API/uploads/*
+!backend/src/ContractFlow.API/uploads/.gitkeep
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# Environment & Secrets
+.env
+*.local.json
+appsettings.Development.local.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
