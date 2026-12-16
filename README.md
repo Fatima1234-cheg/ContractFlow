@@ -32,7 +32,7 @@ docker compose up -d --build
 
 - **Application Web Angular :** http://localhost:8080
 - **API & Swagger :** http://localhost:5000/swagger
-- **MySQL 8 :** `localhost:3307` (`contractflow_db`)
+- **MySQL 8 :** `localhost:3308` (`contractflow_db`)
 
 ## Comptes de démonstration pré-chargés
 
